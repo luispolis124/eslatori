@@ -57,5 +57,3 @@ Licenças
  * Código e ferramentas (portal web, scripts e validadores): MIT (LICENSE).
  * Documentação, especificações e identidade visual (spec/, PDF do idioma, assets/bandeira-eslatori.png): ver LICENSE-DOCS.md (CC BY 4.0).
  * Corpus bilíngue (corpus/): ver corpus/README.md para separar traduções autorais do Eslatori de textos-fonte de terceiros e suas respectivas licenças.
-
-Se quiser que eu junte tudo num único bloco final do `README.md` (cabeçalho + sobre + estrutura + rodar + roadmap + licenças), é só avisar.
