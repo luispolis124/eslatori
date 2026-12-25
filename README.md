@@ -17,7 +17,27 @@ O **Eslatori** é uma língua planejada (*conlang* / *IAL*) criada com foco em s
 * **Base lexical estruturada** em `dados.json`, incluindo entradas de rascunho, fonologia, gramática, afixos, números cardinais/ordinais e frases prontas.
 * **Identidade visual** em `assets/bandeira-eslatori.png` (usada no cabeçalho, na aba *Sobre* e como *favicon*).
 
-## Estrutura do repositório
+
+## Como rodar o portal localmente
+
+Como o `script.js` carrega `dados.json` via `fetch`, abra o projeto por um servidor HTTP local (em vez de abrir o `index.html` direto pelo sistema de arquivos):
+
+```bash
+python -m http.server 8000
+
+Depois acesse http://localhost:8000.
+Roadmap (0.1-rascunho → 1.0)
+ * [ ] Fechar padronizações de ortografia e capitalização no dados.json (ex.: komprenas/konprenes, Moonlal, pronomes e regras de negação).
+ * [ ] Expandir o dicionário base e consolidar a documentação em spec/.
+ * [ ] Iniciar o corpus bilíngue em corpus/ (priorizando UDHR e textos em domínio público, mantendo separação de direitos autorais).
+ * [ ] Adicionar validação automatizada em scripts/validar_corpus.py.
+ * [ ] Publicar o portal no GitHub Pages (Settings → Pages → main / /).
+Licenças
+ * Código e ferramentas (portal web, scripts e validadores): MIT (LICENSE).
+ * Documentação, especificações e identidade visual (spec/, PDF do idioma, assets/bandeira-eslatori.png): ver LICENSE-DOCS.md (CC BY 4.0).
+ * Corpus bilíngue (corpus/): ver corpus/README.md para separar traduções autorais do Eslatori de textos-fonte de terceiros e suas respectivas licenças.
+
+E, se quiser a árvore de pastas também dentro de uma caixa de copiar limpa:
 
 ```text
 eslatori/
@@ -38,29 +58,3 @@ eslatori/
 │   └── fabulas-dominio-publico-pt-esl.jsonl
 └── scripts/
     └── validar_corpus.py
-
-# Corpus Bilíngue — Eslatori
-
-Esta pasta concentra pares alinhados (ex.: `pt-BR` ↔ `esl`) em `.jsonl` e `.tsv`.
-
-* **Traduções e anotações em Eslatori:** autoria de Luis Felipe (CC BY 4.0, salvo indicação em contrário na linha do corpus).
-* **Textos-fonte de terceiros:** mantêm a licença ou o status de domínio público de origem (ex.: UDHR institucional ou fábulas em domínio público). Não misture obras protegidas sob `LICENSE` (MIT).
-
-## Como rodar o portal localmente
-
-Como o `script.js` carrega `dados.json` via `fetch`, abra o projeto por um servidor HTTP local (em vez de abrir o `index.html` direto pelo sistema de arquivos):
-
-```bash
-python -m http.server 8000
-
-Depois acesse http://localhost:8000.
-Roadmap (0.1-rascunho → 1.0)
- * [ ] Fechar padronizações de ortografia e capitalização no dados.json (ex.: komprenas/konprenes, Moonlal, pronomes e regras de negação).
- * [ ] Expandir o dicionário base e consolidar a documentação em spec/.
- * [ ] Iniciar o corpus bilíngue em corpus/ (priorizando UDHR e textos em domínio público, mantendo separação de direitos autorais).
- * [ ] Adicionar validação automatizada em scripts/validar_corpus.py.
- * [ ] Publicar o portal no GitHub Pages (Settings → Pages → main / /).
-Licenças
- * Código e ferramentas (portal web, scripts e validadores): MIT (LICENSE).
- * Documentação, especificações e identidade visual (spec/, PDF do idioma, assets/bandeira-eslatori.png): ver LICENSE-DOCS.md (CC BY 4.0).
- * Corpus bilíngue (corpus/): ver corpus/README.md para separar traduções autorais do Eslatori de textos-fonte de terceiros e suas respectivas licenças.
