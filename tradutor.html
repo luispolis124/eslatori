@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradutor — Eslatori (IAL)</title>
+    <link rel="icon" type="image/png" href="assets/bandeira-eslatori.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-flex">
+            <img src="assets/bandeira-eslatori.png" alt="Bandeira do Eslatori" class="bandeira-header">
+            <div>
+                <h1>Eslatori</h1>
+                <p class="subtitulo">Tradutor Experimental (0.1-rascunho) • Baseado em dados.json</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html#sobre">Sobre o Idioma</a>
+            <a href="index.html#dicionario">Dicionário Online</a>
+            <a href="index.html#gramatica">Gramática e Sons</a>
+            <a href="index.html#pdf">Documento PDF</a>
+            <a href="tradutor.html" class="ativo">Tradutor</a>
+        </div>
+    </nav>
+
+    <main class="container principal">
+        <section class="aba ativa">
+            <div class="caixa">
+                <h2>Tradutor Eslatori ↔ Português</h2>
+                <p id="statusDados">Carregando dados.json...</p>
+
+                <div class="controles-busca">
+                    <select id="direcaoTraducao" aria-label="Direção da tradução">
+                        <option value="pt-esl">Português → Eslatori</option>
+                        <option value="esl-pt">Eslatori → Português</option>
+                    </select>
+                    <button type="button" id="btnInverter" class="botao-secundario">⇄ Inverter</button>
+                    <button type="button" id="btnTraduzir" class="botao-pdf">Traduzir</button>
+                </div>
+
+                <div class="destaques">
+                    <div class="cartao">
+                        <label for="textoEntrada"><strong id="rotuloEntrada">Texto em Português</strong></label>
+                        <textarea id="textoEntrada" rows="5" placeholder="Ex.: Saluta! Eu amo o sol."></textarea>
+                        <div class="controles-busca" style="margin-top: 10px;">
+                            <button type="button" id="btnOuvirEntrada" class="botao-secundario">🔊 Ouvir entrada</button>
+                        </div>
+                    </div>
+                    <div class="cartao">
+                        <label for="textoSaida"><strong id="rotuloSaida">Tradução em Eslatori</strong></label>
+                        <textarea id="textoSaida" rows="5" readonly placeholder="A tradução aparece aqui..."></textarea>
+                        <div class="controles-busca" style="margin-top: 10px;">
+                            <button type="button" id="btnOuvirSaida" class="botao-secundario">🔊 Ouvir saída</button>
+                            <button type="button" id="btnPulsoEslatori" class="botao-secundario">🎛 Pulso silábico</button>
+                            <button type="button" id="btnPararVoz" class="botao-secundario">⏹ Parar</button>
+                        </div>
+                        <small id="statusVoz" style="display:block; margin-top:8px; color:#556a80;">Voz: pronta</small>
+                    </div>
+                </div>
+
+                <h3>Frases prontas do dados.json</h3>
+                <div class="destaques" id="atalhosFrases"></div>
+
+                <h3>Itens encontrados no dicionário</h3>
+                <div class="tabela-responsiva">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada</th>
+                                <th>Correspondência</th>
+                                <th>Classe</th>
+                                <th>Raiz</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoCorrespondencias"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>© 2026 Projeto Eslatori • Hospedado na Vercel</p>
+        </div>
+    </footer>
+
+    <script>
+        const estado = {
+            dados: null,
+            mapaPtParaEsl: [],
+            mapaEslParaPt: [],
+            audioCtx: null,
+            nosAtivos: [],
+            timers: []
+        };
+
+        const elStatus = document.getElementById("statusDados");
+        const elDirecao = document.getElementById("direcaoTraducao");
+        const elBtnInverter = document.getElementById("btnInverter");
+        const elBtnTraduzir = document.getElementById("btnTraduzir");
+        const elEntrada = document.getElementById("textoEntrada");
+        const elSaida = document.getElementById("textoSaida");
+        const elRotuloEntrada = document.getElementById("rotuloEntrada");
+        const elRotuloSaida = document.getElementById("rotuloSaida");
+        const elAtalhos = document.getElementById("atalhosFrases");
+        const elCorpoCorresp = document.getElementById("corpoCorrespondencias");
+
+        const elBtnOuvirEntrada = document.getElementById("btnOuvirEntrada");
+        const elBtnOuvirSaida = document.getElementById("btnOuvirSaida");
+        const elBtnPulsoEslatori = document.getElementById("btnPulsoEslatori");
+        const elBtnPararVoz = document.getElementById("btnPararVoz");
+        const elStatusVoz = document.getElementById("statusVoz");
+
+        function normalizar(texto) {
+            return String(texto || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[.,!?;:()"""'—–-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function construirIndices(dados) {
+            const ptParaEsl = [];
+            const eslParaPt = [];
+
+            for (const item of dados.dicionario || []) {
+                const esl = String(item.palavra || "").trim();
+                const classe = item.classe || "Entrada";
+                const raiz = item.raiz || "";
+                const traducaoCompleta = String(item.traducao || "").trim();
+
+                if (esl) {
+                    eslParaPt.push({
+                        chave: normalizar(esl),
+                        esl,
+                        pt: traducaoCompleta,
+                        classe,
+                        raiz
+                    });
+                }
+
+                const partesPt = traducaoCompleta
+                    .split(/[\/,]/)
+                    .map((p) => p.replace(/\(.*?\)/g, "").trim())
+                    .filter(Boolean);
+
+                for (const parte of partesPt) {
+                    const chave = normalizar(parte);
+                    if (chave.length >= 1) {
+                        ptParaEsl.push({
+                            chave,
+                            esl,
+                            pt: parte,
+                            classe,
+                            raiz
+                        });
+                    }
+                }
+            }
+
+            for (const frase of dados.frases_prontas || []) {
+                if (frase.eslatori && frase.portugues) {
+                    eslParaPt.push({
+                        chave: normalizar(frase.eslatori),
+                        esl: frase.eslatori,
+                        pt: frase.portugues,
+                        classe: "Frase pronta",
+                        raiz: "-"
+                    });
+                    ptParaEsl.push({
+                        chave: normalizar(frase.portugues),
+                        esl: frase.eslatori,
+                        pt: frase.portugues,
+                        classe: "Frase pronta",
+                        raiz: "-"
+                    });
+                }
+            }
+
+            const numeros = dados.numeros || {};
+            for (const grupo of [
+                { lista: numeros.cardinais || [], rotulo: "Número cardinal" },
+                { lista: numeros.ordinais || [], rotulo: "Número ordinal" }
+            ]) {
+                for (const n of grupo.lista) {
+                    const palavra = String(n.palavra || "").trim();
+                    const valor = String(n.valor ?? "").trim();
+                    if (palavra && valor) {
+                        eslParaPt.push({
+                            chave: normalizar(palavra),
+                            esl: palavra,
+                            pt: valor,
+                            classe: grupo.rotulo,
+                            raiz: "-"
+                        });
+                        ptParaEsl.push({
+                            chave: normalizar(valor),
+                            esl: palavra,
+                            pt: valor,
+                            classe: grupo.rotulo,
+                            raiz: "-"
+                        });
+                    }
+                }
+            }
+
+            ptParaEsl.sort((a, b) => b.chave.length - a.chave.length);
+            eslParaPt.sort((a, b) => b.chave.length - a.chave.length);
+
+            estado.mapaPtParaEsl = ptParaEsl;
+            estado.mapaEslParaPt = eslParaPt;
+        }
+
+        function atualizarRotulos() {
+            const ptParaEsl = elDirecao.value === "pt-esl";
+            elRotuloEntrada.textContent = ptParaEsl ? "Texto em Português" : "Texto em Eslatori";
+            elRotuloSaida.textContent = ptParaEsl ? "Tradução em Eslatori" : "Tradução em Português";
+        }
+
+        function traduzirTexto(texto) {
+            const ptParaEsl = elDirecao.value === "pt-esl";
+            const entradas = ptParaEsl ? estado.mapaPtParaEsl : estado.mapaEslParaPt;
+            const correspondencias = [];
+
+            const linhas = String(texto || "").split("\n");
+            const linhasTraduzidas = linhas.map((linha) => {
+                if (!linha.trim()) return "";
+
+                const tokens = linha.match(/[\p{L}\p{N}]+|[^\p{L}\p{N}\s]+|\s+/gu) || [linha];
+                const saidaTokens = [];
+                let i = 0;
+
+                while (i < tokens.length) {
+                    const tok = tokens[i];
+                    if (/^\s+$/.test(tok) || /^[^\p{L}\p{N}]+$/u.test(tok)) {
+                        saidaTokens.push(tok);
+                        i += 1;
+                        continue;
+                    }
+
+                    let casou = null;
+                    let ultimoIndiceToken = i;
+
+                    const janelaTokens = [];
+                    const indicesOriginais = [];
+                    for (let j = i; j < tokens.length && janelaTokens.length < 6; j++) {
+                        if (/^[\p{L}\p{N}]+$/u.test(tokens[j])) {
+                            janelaTokens.push(normalizar(tokens[j]));
+                            indicesOriginais.push(j);
+                        }
+                    }
+
+                    for (let tam = janelaTokens.length; tam >= 1; tam--) {
+                        const candidato = janelaTokens.slice(0, tam).join(" ");
+                        const achado = entradas.find((e) => e.chave === candidato);
+                        if (achado) {
+                            casou = achado;
+                            ultimoIndiceToken = indicesOriginais[tam - 1];
+                            break;
+                        }
+                    }
+
+                    if (casou) {
+                        const destino = ptParaEsl ? casou.esl : casou.pt;
+                        const origemOriginal = tokens.slice(i, ultimoIndiceToken + 1).join("");
+                        saidaTokens.push(destino);
+                        correspondencias.push({
+                            origem: origemOriginal,
+                            destino,
+                            classe: casou.classe,
+                            raiz: casou.raiz
+                        });
+                        i = ultimoIndiceToken + 1;
+                    } else {
+                        saidaTokens.push(`[${tok}]`);
+                        i += 1;
+                    }
+                }
+
+                return saidaTokens.join("");
+            });
+
+            renderizarCorrespondencias(correspondencias);
+            return linhasTraduzidas.join("\n");
+        }
+
+        // =======================================================
+        // SÍNTESE DE VOZ (speechSynthesis + formantes Web Audio)
+        // =======================================================
+        const FORMANTES_VOGAIS = {
+            a: [730, 1090],
+            e: [530, 1840],
+            i: [390, 2300],
+            o: [570, 840],
+            u: [440, 1020]
+        };
+
+        function temSpeechSynthesis() {
+            return typeof window !== "undefined" &&
+                "speechSynthesis" in window &&
+                typeof window.SpeechSynthesisUtterance === "function";
+        }
+
+        function obterAudioContext() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            if (!estado.audioCtx) estado.audioCtx = new AudioContextClass();
+            if (estado.audioCtx.state === "suspended") {
+                estado.audioCtx.resume().catch(() => {});
+            }
+            return estado.audioCtx;
+        }
+
+        function escolherVoz(idiomasPreferidos) {
+            if (!temSpeechSynthesis()) return null;
+            const vozes = window.speechSynthesis.getVoices() || [];
+            for (const prefixo of idiomasPreferidos) {
+                const match = vozes.find(v => v.lang && v.lang.toLowerCase().startsWith(prefixo.toLowerCase()));
+                if (match) return match;
+            }
+            return vozes[0] || null;
+        }
+
+        function prepararTextoParaEslatori(texto) {
+            return texto
+                .replace(/\[|\]/g, "")
+                .replace(/\byej\b/gi, "iei")
+                .replace(/\bnej\b/gi, "nei")
+                .replace(/\bej\b/gi, "ei");
+        }
+
+        function quebrarEmSilabasSimples(palavra) {
+            const limpa = palavra.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+            if (!limpa) return [];
+            const partes = limpa.match(/[^aeiou]*[aeiou]+(?:[^aeiou]+(?![aeiou]))?/g);
+            return partes && partes.length ? partes : [limpa];
+        }
+
+        function pararSintese() {
+            estado.timers.forEach(id => clearTimeout(id));
+            estado.timers = [];
+
+            estado.nosAtivos.forEach(no => {
+                try { no.stop(); } catch (_) {}
+                try { no.disconnect(); } catch (_) {}
+            });
+            estado.nosAtivos = [];
+
+            if (temSpeechSynthesis()) {
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+            }
+            elStatusVoz.textContent = "Voz: parada";
+        }
+
+        function falarComSintetizadorProprio(texto, modo = "formante") {
+            const limpo = String(texto || "").replace(/\[|\]/g, "").trim();
+            if (!limpo) return;
+
+            pararSintese();
+            const ctx = obterAudioContext();
+            if (!ctx) {
+                elStatusVoz.textContent = "Voz: Web Audio indisponível neste navegador";
+                return;
+            }
+
+            const palavras = limpo.split(/\s+/).slice(0, 18);
+            let tempo = ctx.currentTime + 0.05;
+
+            elStatusVoz.textContent = modo === "formante"
+                ? "Voz: sintetizador fonético Eslatori (Web Audio)"
+                : "Voz: pulso silábico do Eslatori";
+
+            for (const palavra of palavras) {
+                const silabas = quebrarEmSilabasSimples(palavra);
+                for (const sil of silabas) {
+                    const vogal = (sil.match(/[aeiou]/) || ["a"])[0];
+                    const [f1, f2] = FORMANTES_VOGAIS[vogal] || [530, 1500];
+                    const duracao = modo === "formante" ? 0.16 : 0.12;
+
+                    const osc = ctx.createOscillator();
+                    const filtro1 = ctx.createBiquadFilter();
+                    const filtro2 = ctx.createBiquadFilter();
+                    const ganho = ctx.createGain();
+
+                    osc.type = modo === "formante" ? "sawtooth" : "triangle";
+                    osc.frequency.setValueAtTime(modo === "formante" ? 135 : f1 * 0.65, tempo);
+
+                    filtro1.type = "bandpass";
+                    filtro1.frequency.setValueAtTime(f1, tempo);
+                    filtro1.Q.setValueAtTime(5, tempo);
+
+                    filtro2.type = "bandpass";
+                    filtro2.frequency.setValueAtTime(f2, tempo);
+                    filtro2.Q.setValueAtTime(7, tempo);
+
+                    ganho.gain.setValueAtTime(0.0001, tempo);
+                    ganho.gain.exponentialRampToValueAtTime(modo === "formante" ? 0.18 : 0.08, tempo + 0.025);
+                    ganho.gain.exponentialRampToValueAtTime(0.0001, tempo + duracao);
+
+                    osc.connect(filtro1);
+                    filtro1.connect(ganho);
+                    if (modo === "formante") {
+                        osc.connect(filtro2);
+                        filtro2.connect(ganho);
+                    }
+                    ganho.connect(ctx.destination);
+
+                    osc.start(tempo);
+                    osc.stop(tempo + duracao + 0.02);
+                    estado.nosAtivos.push(osc);
+
+                    tempo += duracao + 0.03;
+                }
+                tempo += 0.11;
+            }
+
+            const duracaoMs = Math.max(250, (tempo - ctx.currentTime) * 1000);
+            const timer = setTimeout(() => {
+                elStatusVoz.textContent = temSpeechSynthesis()
+                    ? "Voz: pronta"
+                    : "Voz: pronta (modo Web Audio — speechSynthesis ausente)";
+            }, duracaoMs);
+            estado.timers.push(timer);
+        }
+
+        function falarTexto(texto, idioma) {
+            const limpo = String(texto || "").replace(/\[|\]/g, "").trim();
+            if (!limpo) return;
+
+            if (!temSpeechSynthesis()) {
+                falarComSintetizadorProprio(limpo, "formante");
+                return;
+            }
+
+            pararSintese();
+            const isEsl = idioma === "esl";
+            const utter = new SpeechSynthesisUtterance(isEsl ? prepararTextoParaEslatori(limpo) : limpo);
+            const voz = escolherVoz(isEsl ? ["pt-BR", "es", "it", "en"] : ["pt-BR", "pt"]);
+
+            if (voz) utter.voice = voz;
+            utter.lang = voz?.lang || "pt-BR";
+            utter.rate = isEsl ? 0.92 : 1.0;
+            utter.pitch = isEsl ? 1.08 : 1.0;
+
+            utter.onstart = () => {
+                elStatusVoz.textContent = `Voz: lendo (${isEsl ? "Eslatori fonético" : "PT-BR"})`;
+            };
+            utter.onend = () => {
+                elStatusVoz.textContent = "Voz: pronta";
+            };
+            utter.onerror = () => {
+                falarComSintetizadorProprio(limpo, "formante");
+            };
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        function tocarPulsoSilabico(texto) {
+            falarComSintetizadorProprio(texto, "pulso");
+        }
+
+        function renderizarCorrespondencias(lista) {
+            elCorpoCorresp.innerHTML = "";
+            if (!lista.length) {
+                elCorpoCorresp.innerHTML = `<tr><td colspan="4">Nenhuma correspondência direta encontrada no dados.json.</td></tr>`;
+                return;
+            }
+            for (const item of lista) {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${escaparHtml(item.origem)}</td>
+                    <td>${escaparHtml(item.destino)}</td>
+                    <td>${escaparHtml(item.classe)}</td>
+                    <td>${escaparHtml(item.raiz)}</td>
+                `;
+                elCorpoCorresp.appendChild(tr);
+            }
+        }
+
+        function renderizarAtalhosFrases(dados) {
+            elAtalhos.innerHTML = "";
+            for (const frase of dados.frases_prontas || []) {
+                const card = document.createElement("div");
+                card.className = "cartao";
+                card.innerHTML = `
+                    <strong>${escaparHtml(frase.eslatori)}</strong>
+                    <p>${escaparHtml(frase.portugues)}</p>
+                    <button type="button" class="botao-secundario">Usar frase</button>
+                `;
+                card.querySelector("button").addEventListener("click", () => {
+                    elDirecao.value = "esl-pt";
+                    atualizarRotulos();
+                    elEntrada.value = frase.eslatori;
+                    elSaida.value = traduzirTexto(frase.eslatori);
+                });
+                elAtalhos.appendChild(card);
+            }
+        }
+
+        function escaparHtml(valor) {
+            return String(valor)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function iniciar() {
+            if (temSpeechSynthesis()) {
+                window.speechSynthesis.getVoices();
+                elStatusVoz.textContent = "Voz: pronta";
+            } else {
+                elStatusVoz.textContent = "Voz: pronta (modo Web Audio — speechSynthesis ausente)";
+            }
+
+            try {
+                const resposta = await fetch("dados.json", { cache: "no-store" });
+                if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+                const dados = await resposta.json();
+                estado.dados = dados;
+                construirIndices(dados);
+                renderizarAtalhosFrases(dados);
+                atualizarRotulos();
+
+                const totalPalavras = (dados.dicionario || []).length;
+                const versao = dados.meta?.versao || "rascunho";
+                elStatus.textContent = `Carregado dados.json (${totalPalavras} entradas • versão ${versao}). Palavras fora do léxico aparecem entre [colchetes].`;
+
+                elEntrada.value = "Saluta! Eu amo o sol.";
+                elSaida.value = traduzirTexto(elEntrada.value);
+            } catch (erro) {
+                elStatus.textContent = `Não foi possível carregar dados.json (${erro.message}). Rode por servidor HTTP ou confira o deploy.`;
+            }
+        }
+
+        elDirecao.addEventListener("change", () => {
+            atualizarRotulos();
+            elSaida.value = traduzirTexto(elEntrada.value);
+        });
+
+        elBtnInverter.addEventListener("click", () => {
+            elDirecao.value = elDirecao.value === "pt-esl" ? "esl-pt" : "pt-esl";
+            const anteriorSaida = elSaida.value.replace(/\[|\]/g, "");
+            atualizarRotulos();
+            if (anteriorSaida.trim()) {
+                elEntrada.value = anteriorSaida;
+            }
+            elSaida.value = traduzirTexto(elEntrada.value);
+        });
+
+        elBtnTraduzir.addEventListener("click", () => {
+            elSaida.value = traduzirTexto(elEntrada.value);
+        });
+
+        elEntrada.addEventListener("input", () => {
+            if (estado.dados) {
+                elSaida.value = traduzirTexto(elEntrada.value);
+            }
+        });
+
+        elBtnOuvirEntrada.addEventListener("click", () => {
+            const idiomaEntrada = elDirecao.value === "pt-esl" ? "pt" : "esl";
+            falarTexto(elEntrada.value, idiomaEntrada);
+        });
+
+        elBtnOuvirSaida.addEventListener("click", () => {
+            const idiomaSaida = elDirecao.value === "pt-esl" ? "esl" : "pt";
+            falarTexto(elSaida.value, idiomaSaida);
+        });
+
+        elBtnPulsoEslatori.addEventListener("click", () => {
+            tocarPulsoSilabico(elSaida.value || elEntrada.value);
+        });
+
+        elBtnPararVoz.addEventListener("click", pararSintese);
+
+        iniciar();
+    </script>
+</body>
+</html>
