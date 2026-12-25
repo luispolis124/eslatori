@@ -1,0 +1,30 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python e validadores
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Node / ferramentas locais (caso adicione no futuro)
+node_modules/
+.vercel/
+
+# Arquivos temporarios de rascunho ou exportacao
+*.tmp
+*.bak
+*.log
