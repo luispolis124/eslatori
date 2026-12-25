@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.pdf binary
+
+*.json linguist-detectable
+*.jsonl linguist-detectable
+*.tsv linguist-detectable
+*.md linguist-linguistable=false
