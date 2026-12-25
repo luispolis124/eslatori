@@ -1,0 +1,460 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Verdana", "Arial", sans-serif;
+    background-color: #e9eff5;
+    color: #222;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background: linear-gradient(180deg, #1b5e91 0%, #0f3d61 100%);
+    color: #ffffff;
+    padding: 28px 0;
+    border-bottom: 4px solid #3fa9f5;
+}
+
+.cabecalho-flex {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.bandeira-header {
+    width: 72px;
+    height: auto;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.cabecalho h1 {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+}
+
+.subtitulo {
+    font-size: 0.95rem;
+    color: #d6ecff;
+    margin-top: 4px;
+}
+
+/* Menu de Navegação */
+.menu {
+    background-color: #ffffff;
+    border-bottom: 2px solid #c5d3e0;
+    margin-bottom: 24px;
+}
+
+.menu .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #1b5e91;
+    font-weight: bold;
+    font-size: 0.92rem;
+    border-bottom: 3px solid transparent;
+    touch-action: manipulation;
+}
+
+.menu a:hover {
+    background-color: #f0f6fc;
+}
+
+.menu a.ativo {
+    color: #0f3d61;
+    border-bottom: 3px solid #1b5e91;
+    background-color: #f4f9ff;
+}
+
+/* Área Principal e Caixas */
+.principal {
+    min-height: 60vh;
+}
+
+.aba {
+    display: none;
+}
+
+.aba.ativa {
+    display: block;
+}
+
+.caixa {
+    background-color: #ffffff;
+    border: 1px solid #c5d3e0;
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.caixa h2 {
+    color: #0f3d61;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e1ebf5;
+    padding-bottom: 6px;
+}
+
+.caixa h3 {
+    color: #1b5e91;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+/* Bloco da Bandeira (aba Sobre) */
+.bloco-bandeira {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 6px;
+    background-color: #f4f9ff;
+    border: 1px solid #cce0f5;
+    flex-wrap: wrap;
+}
+
+.bloco-bandeira h3 {
+    margin-top: 0;
+}
+
+.bandeira-sobre {
+    width: 140px;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #b0c4d6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Cartões da página inicial */
+.destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.cartao {
+    background-color: #f4f9ff;
+    border: 1px solid #cce0f5;
+    border-radius: 5px;
+    padding: 16px;
+}
+
+.cartao h3 {
+    margin-top: 0;
+}
+
+/* Dicionário e Busca */
+.controles-busca {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 10px;
+}
+
+.controles-busca input,
+.controles-busca select {
+    padding: 10px 12px;
+    border: 1px solid #b0c4d6;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+}
+
+.controles-busca input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.contador {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.tabela-responsiva {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+thead th {
+    background-color: #1b5e91;
+    color: #fff;
+    text-align: left;
+    padding: 10px;
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #e1ebf5;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9fcff;
+}
+
+tbody tr:hover {
+    background-color: #eef6ff;
+}
+
+/* Botões e Visualizador de PDF */
+.area-pdf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.botao-pdf,
+.botao-secundario {
+    display: inline-block;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    text-align: center;
+    touch-action: manipulation;
+}
+
+.botao-pdf {
+    background-color: #1b5e91;
+    color: #fff;
+}
+
+.botao-pdf:hover {
+    background-color: #0f3d61;
+}
+
+.botao-secundario {
+    background-color: #e9eff5;
+    color: #0f3d61;
+    border: 1px solid #b0c4d6;
+}
+
+.botao-secundario:hover {
+    background-color: #dce6f0;
+}
+
+.visualizador-pdf iframe {
+    width: 100%;
+    height: 550px;
+    border: 1px solid #c5d3e0;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.85rem;
+    color: #4a5a6a;
+    border-top: 1px solid #c5d3e0;
+    background-color: #dde6f0;
+}
+
+/* Painel de Status (aba Sobre) */
+.painel-status {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.status-item {
+    background-color: #f4f9ff;
+    border-left: 4px solid #1b5e91;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+.status-rotulo {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: #556a80;
+    margin-bottom: 2px;
+}
+
+/* Cartões de Vogais e Sons (aba Gramática) */
+.grade-vogais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+
+.card-vogal {
+    background-color: #1b5e91;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: 6px;
+}
+
+.card-vogal strong {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.card-vogal span {
+    font-size: 0.8rem;
+    color: #d6ecff;
+}
+
+.grade-sons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+.card-som {
+    background-color: #f9fcff;
+    border: 1px solid #cce0f5;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.letra-badge {
+    display: inline-block;
+    background-color: #e1ebf5;
+    color: #0f3d61;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.card-som p {
+    font-size: 0.88rem;
+    color: #333;
+    margin-top: 4px;
+}
+
+/* Ajustes para Celular / Mobile */
+@media (max-width: 640px) {
+    .cabecalho {
+        padding: 20px 0;
+    }
+
+    .cabecalho-flex {
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .bandeira-header {
+        width: 56px;
+        flex: 0 0 auto;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.7rem;
+    }
+
+    .bloco-bandeira {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bandeira-sobre {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .menu .container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0;
+    }
+
+    .menu a {
+        flex: 0 0 auto;
+        padding: 12px 14px;
+        font-size: 0.88rem;
+        white-space: nowrap;
+    }
+
+    .caixa {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .controles-busca {
+        flex-direction: column;
+    }
+
+    .controles-busca input,
+    .controles-busca select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px; /* evita zoom automático no iOS/WebViews */
+    }
+
+    .area-pdf {
+        flex-direction: column;
+    }
+
+    .botao-pdf,
+    .botao-secundario {
+        width: 100%;
+    }
+
+    .visualizador-pdf iframe {
+        height: 360px;
+    }
+
+    .painel-status {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-vogais {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-sons {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 0.86rem;
+    }
+
+    thead th,
+    tbody td {
+        padding: 8px;
+    }
+}

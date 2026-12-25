@@ -1,0 +1,562 @@
+{
+  "meta": {
+    "idioma": "Eslatori",
+    "tipo": "IAL (Língua Auxiliar Internacional)",
+    "autor": "Luis Felipe",
+    "ano": 2026,
+    "versao": "0.1-rascunho",
+    "ordem_padrao": "SVO",
+    "pdf_arquivo": "eslatori-dicionario.pdf",
+    "notas": "Edite este arquivo à mão para testar palavras, sons e regras do Eslatori."
+  },
+  "dicionario": [
+    {
+      "palavra": "Saluta",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Olá / Saudações",
+      "raiz": "salut",
+      "exemplo": "Saluta! — Olá!",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["saudacao", "basico"],
+      "status": "rascunho",
+      "notas": "Forma própria do Eslatori; evita o -on do Esperanto."
+    },
+    {
+      "palavra": "Yej",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Sim",
+      "raiz": "yej",
+      "exemplo": "Yej, me komprenas. — Sim, eu entendo.",
+      "sinonimos": [],
+      "antonimos": ["Nej"],
+      "tags": ["resposta", "afirmacao", "basico"],
+      "status": "rascunho",
+      "notas": "Partícula afirmativa do Eslatori."
+    },
+    {
+      "palavra": "Nej",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Não",
+      "raiz": "nej",
+      "exemplo": "Nej, dankon ne. — Não, obrigado(a).",
+      "sinonimos": [],
+      "antonimos": ["Yej"],
+      "tags": ["resposta", "negacao", "basico"],
+      "status": "rascunho",
+      "notas": "Partícula negativa do Eslatori; também serve para revisar a regra de negação na gramática."
+    },
+    {
+      "palavra": "Me Konprenes",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Eu entendo",
+      "raiz": "kompren",
+      "exemplo": "Yej, me konprenes. — Sim, eu entendo.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["compreensao", "frase", "basico"],
+      "status": "rascunho",
+      "notas": "Expressão de compreensão do Eslatori; conferir grafia komprenas/konprenes."
+    },
+    {
+      "palavra": "Me Nej Konprenes",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Eu não entendo",
+      "raiz": "nej + kompren",
+      "exemplo": "Nej, me nej konprenes. — Não, eu não entendo.",
+      "sinonimos": [],
+      "antonimos": ["Me Konprenes"],
+      "tags": ["compreensao", "negacao", "frase", "basico"],
+      "status": "rascunho",
+      "notas": "Forma negativa de Me Konprenes; ajuda a testar a posição de Nej antes do verbo."
+    },
+    {
+      "palavra": "Nura",
+      "ipa": "",
+      "classe": "Advérbio",
+      "traducao": "Somente / Apenas",
+      "raiz": "nur",
+      "exemplo": "Nura la necessa. — Somente o necessário.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["quantidade", "restricao", "basico"],
+      "status": "rascunho",
+      "notas": "Usado para limitar ou destacar algo como único/básico (ex.: Nura la necessa)."
+    },
+    {
+      "palavra": "Necessa",
+      "ipa": "",
+      "classe": "Adjetivo",
+      "traducao": "Necessário / Essencial",
+      "raiz": "necess",
+      "exemplo": "Akua es necessa. — Água é necessária.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["qualidade", "essencial", "basico"],
+      "status": "rascunho",
+      "notas": "Pode funcionar como adjetivo ou substantivo (ex.: la necessa = o necessário); conferir regra de artigo depois."
+    },
+    {
+      "palavra": "Bone Mantenero",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Bom dia",
+      "raiz": "bon + mantener",
+      "exemplo": "Bone Mantenero! — Bom dia!",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["saudacao", "manha", "basico"],
+      "status": "rascunho",
+      "notas": "Saudação matinal do Eslatori."
+    },
+    {
+      "palavra": "Bone Panatenero",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Boa tarde",
+      "raiz": "bon + panatener",
+      "exemplo": "Bone Panatenero! — Boa tarde!",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["saudacao", "tarde", "basico"],
+      "status": "rascunho",
+      "notas": "Saudação da tarde do Eslatori."
+    },
+    {
+      "palavra": "Bona Sevigtale",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Boa noite",
+      "raiz": "bon + sevigtal",
+      "exemplo": "Bona Sevigtale! — Boa noite!",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["saudacao", "noite", "basico"],
+      "status": "rascunho",
+      "notas": "Saudação noturna; usa Bona em vez de Bone (conferir padronização depois)."
+    },
+    {
+      "palavra": "Kieva vi Fartasi",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Como você está?",
+      "raiz": "kiev + vi + fartas",
+      "exemplo": "Saluta! Kieva vi fartasi? — Olá! Como você está?",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["saudacao", "pergunta", "basico"],
+      "status": "rascunho",
+      "notas": "Expressão de cortesia do Eslatori."
+    },
+    {
+      "palavra": "Bone e Vi",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Estou bem, e você?",
+      "raiz": "bon + e + vi",
+      "exemplo": "Bone e vi? — Estou bem, e você?",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["cortesia", "resposta", "basico"],
+      "status": "rascunho",
+      "notas": "Resposta curta de cortesia para Kieva vi Fartasi."
+    },
+    {
+      "palavra": "Lo",
+      "ipa": "",
+      "classe": "Pronome",
+      "traducao": "Ele / Ela (neutro)",
+      "raiz": "lo",
+      "exemplo": "Lo kura rapidea. — Ele/ela corre rápido.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["pronome", "basico", "neutro"],
+      "status": "rascunho",
+      "notas": "Pronome neutro de 3ª pessoa do singular (forma padrão do Eslatori)."
+    },
+    {
+      "palavra": "Vi",
+      "ipa": "",
+      "classe": "Pronome",
+      "traducao": "Você",
+      "raiz": "vi",
+      "exemplo": "Bone e vi? — Estou bem, e você?",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["pronome", "basico"],
+      "status": "rascunho",
+      "notas": "Pronome de 2ª pessoa do singular; combina com Kieva vi Fartasi e Bone e Vi."
+    },
+    {
+      "palavra": "Le",
+      "ipa": "",
+      "classe": "Pronome",
+      "traducao": "Ele",
+      "raiz": "le",
+      "exemplo": "Le kura rapidea. — Ele corre rápido.",
+      "sinonimos": [],
+      "antonimos": ["La"],
+      "tags": ["pronome", "basico"],
+      "status": "rascunho",
+      "notas": "Pronome de 3ª pessoa do singular (masculino)."
+    },
+    {
+      "palavra": "Me Nombro es",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Meu nome é",
+      "raiz": "me + nombro + es",
+      "exemplo": "Me Nombro es Luis Felipe. — Meu nome é Luis Felipe.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["apresentacao", "basico", "frase"],
+      "status": "rascunho",
+      "notas": "Expressão de apresentação do Eslatori; combina o pronome Me com nombro e cópula es."
+    },
+    {
+      "palavra": "La",
+      "ipa": "",
+      "classe": "Pronome",
+      "traducao": "Ela",
+      "raiz": "la",
+      "exemplo": "La kura rapidea. — Ela corre rápido.",
+      "sinonimos": [],
+      "antonimos": ["Le"],
+      "tags": ["pronome", "basico"],
+      "status": "rascunho",
+      "notas": "Pronome de 3ª pessoa do singular (feminino)."
+    },
+    {
+      "palavra": "Me amara tu",
+      "ipa": "",
+      "classe": "Expressão",
+      "traducao": "Eu amo você",
+      "raiz": "amar",
+      "exemplo": "Me amara tu. — Eu amo você.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["sentimento", "frase", "svo"],
+      "status": "rascunho",
+      "notas": "Expressão inspirada na estrutura SVO do Eslatori."
+    },
+    {
+      "palavra": "Me",
+      "ipa": "",
+      "classe": "Pronome",
+      "traducao": "Eu",
+      "raiz": "me",
+      "exemplo": "Me amara solal. — Eu amo o sol.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["pronome", "basico"],
+      "status": "rascunho",
+      "notas": "Pronome pessoal de 1ª pessoa do singular."
+    },
+    {
+      "palavra": "Tu",
+      "ipa": "",
+      "classe": "Pronome",
+      "traducao": "Você / Tu",
+      "raiz": "tu",
+      "exemplo": "Me amara tu. — Eu amo você.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["pronome", "basico"],
+      "status": "rascunho",
+      "notas": "Adicionado para cobrir o exemplo Me amara tu."
+    },
+    {
+      "palavra": "Solal",
+      "ipa": "",
+      "classe": "Substantivo",
+      "traducao": "Sol",
+      "raiz": "solal",
+      "exemplo": "Solal brila. — O sol brilha.",
+      "sinonimos": [],
+      "antonimos": ["moonlal"],
+      "tags": ["natureza", "ceu"],
+      "status": "rascunho",
+      "notas": ""
+    },
+    {
+      "palavra": "Moonlal",
+      "ipa": "",
+      "classe": "Substantivo",
+      "traducao": "lua",
+      "raiz": "moonlal",
+      "exemplo": "Moonlal brila. — A lua brilha.",
+      "sinonimos": [],
+      "antonimos": ["Solal"],
+      "tags": ["natureza", "ceu"],
+      "status": "rascunho",
+      "notas": "Par celeste de Solal; inicial maiúscula apenas por padrão de entrada do dicionário."
+    },
+    {
+      "palavra": "Domo",
+      "ipa": "",
+      "classe": "Substantivo",
+      "traducao": "Casa",
+      "raiz": "domo",
+      "exemplo": "Ejm domo. — Em casa.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["lugar", "basico"],
+      "status": "rascunho",
+      "notas": "Adicionado para cobrir o exemplo Ejm domo."
+    },
+    {
+      "palavra": "Amara",
+      "ipa": "",
+      "classe": "Verbo",
+      "traducao": "Amar",
+      "raiz": "amar",
+      "exemplo": "Me amara tu. — Eu amo você.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["sentimento", "verbo"],
+      "status": "rascunho",
+      "notas": ""
+    },
+    {
+      "palavra": "Bone",
+      "ipa": "",
+      "classe": "Adjetivo",
+      "traducao": "Bom / Boa",
+      "raiz": "bon",
+      "exemplo": "Bone dia. — Bom dia.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["qualidade", "basico"],
+      "status": "rascunho",
+      "notas": ""
+    },
+    {
+      "palavra": "Rapidea",
+      "ipa": "",
+      "classe": "Advérbio",
+      "traducao": "Rapidamente",
+      "raiz": "rapid",
+      "exemplo": "Le kura rapidea. — Ele/ela corre rápido.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["modo", "velocidade"],
+      "status": "rascunho",
+      "notas": ""
+    },
+    {
+      "palavra": "Ejm",
+      "ipa": "",
+      "classe": "Preposição",
+      "traducao": "Em / Dentro de",
+      "raiz": "ejm",
+      "exemplo": "Ejm domo. — Em casa.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["lugar", "estrutura"],
+      "status": "rascunho",
+      "notas": ""
+    },
+    {
+      "palavra": "Akua",
+      "ipa": "",
+      "classe": "Substantivo",
+      "traducao": "Água",
+      "raiz": "akua",
+      "exemplo": "Akua e solal. — Água e sol.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["natureza", "basico"],
+      "status": "rascunho",
+      "notas": "Sem vínculo com personagens ou marcas de jogos."
+    },
+    {
+      "palavra": "E",
+      "ipa": "",
+      "classe": "Conjunção",
+      "traducao": "E",
+      "raiz": "e",
+      "exemplo": "Akua e solal. — Água e sol.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["conexao", "estrutura"],
+      "status": "rascunho",
+      "notas": ""
+    },
+    {
+      "palavra": "Une",
+      "ipa": "",
+      "classe": "Número",
+      "traducao": "Um / Uma",
+      "raiz": "un",
+      "exemplo": "Une libro. — Um livro.",
+      "sinonimos": [],
+      "antonimos": [],
+      "tags": ["numero", "quantidade"],
+      "status": "rascunho",
+      "notas": ""
+    }
+  ],
+  "frases_prontas": [
+    {
+      "eslatori": "Saluta! Bone dia.",
+      "portugues": "Olá! Bom dia.",
+      "contexto": "Saudação"
+    },
+    {
+      "eslatori": "Kieva vi fartasi?",
+      "portugues": "Como você está?",
+      "contexto": "Cortesia"
+    },
+    {
+      "eslatori": "Bone e vi?",
+      "portugues": "Estou bem, e você?",
+      "contexto": "Resposta de cortesia"
+    },
+    {
+      "eslatori": "Me amara solal.",
+      "portugues": "Eu amo o sol.",
+      "contexto": "Exemplo SVO"
+    }
+  ],
+  "numeros": {
+    "regra_ordinal": "Rascunho: defina o sufixo padrão (ex.: -a) para diferenciar ordinais dos cardinais.",
+    "cardinais": [
+      { "valor": 0, "palavra": "Zeo" },
+      { "valor": 1, "palavra": "Une" },
+      { "valor": 2, "palavra": "Duo" },
+      { "valor": 3, "palavra": "Tre" },
+      { "valor": 4, "palavra": "Quano" },
+      { "valor": 5, "palavra": "Quino" },
+      { "valor": 6, "palavra": "Sesto" },
+      { "valor": 7, "palavra": "Zete" },
+      { "valor": 8, "palavra": "Oteno" },
+      { "valor": 9, "palavra": "Nuo" },
+      { "valor": 10, "palavra": "Dechite" },
+      { "valor": 20, "palavra": "Duochite" },
+      { "valor": 30, "palavra": "Trechite" },
+      { "valor": 40, "palavra": "Quachite" },
+      { "valor": 50, "palavra": "Quichite" },
+      { "valor": 60, "palavra": "Seschite" },
+      { "valor": 70, "palavra": "Zetchite" },
+      { "valor": 80, "palavra": "Otenchite" },
+      { "valor": 90, "palavra": "Nuochite" },
+      { "valor": 100, "palavra": "Sen" },
+      { "valor": 1000, "palavra": "Miul" },
+      { "valor": 10000, "palavra": "Miulan (revisar escala)" },
+      { "valor": 100000, "palavra": "Biulan (revisar escala)" }
+    ],
+    "ordinais": [
+      { "valor": 1, "palavra": "Una" },
+      { "valor": 2, "palavra": "Dua" },
+      { "valor": 3, "palavra": "Tre" },
+      { "valor": 4, "palavra": "Quano" },
+      { "valor": 5, "palavra": "Quino" },
+      { "valor": 6, "palavra": "Sesto" },
+      { "valor": 7, "palavra": "Zete" },
+      { "valor": 8, "palavra": "Oteno" },
+      { "valor": 9, "palavra": "Nuo" },
+      { "valor": 10, "palavra": "Dechite" },
+      { "valor": 20, "palavra": "Duochite" },
+      { "valor": 30, "palavra": "Trechite" },
+      { "valor": 40, "palavra": "Quachite" },
+      { "valor": 50, "palavra": "Quichite" },
+      { "valor": 60, "palavra": "Seschite" },
+      { "valor": 70, "palavra": "Zetchite" },
+      { "valor": 80, "palavra": "Otenchite" },
+      { "valor": 90, "palavra": "Nuochite" },
+      { "valor": 100, "palavra": "Sen" },
+      { "valor": 1000, "palavra": "Miul" },
+      { "valor": 10000, "palavra": "Miulan" },
+      { "valor": 100000, "palavra": "Biulan" }
+    ]
+  },
+  "fonologia": {
+    "vogais": [
+      { "letra": "A", "dica": "Som aberto de \"casa\"" },
+      { "letra": "E", "dica": "Som claro de \"mesa\"" },
+      { "letra": "I", "dica": "Som de \"vida\"" },
+      { "letra": "O", "dica": "Som de \"sol\"" },
+      { "letra": "U", "dica": "Som de \"lua\"" }
+    ],
+    "sons": [
+      {
+        "badge": "M, N",
+        "titulo": "Nasais",
+        "descricao": "Sons normais como em mar e navio."
+      },
+      {
+        "badge": "P, B, T, D, K, G",
+        "titulo": "Firmes (Oclusivas)",
+        "descricao": "K sempre como em casa; G sempre como em gato."
+      },
+      {
+        "badge": "F, V, S, Z, H",
+        "titulo": "Contínuas (Fricativas)",
+        "descricao": "S sempre como em ss; H aspirado leve."
+      },
+      {
+        "badge": "L, R, J",
+        "titulo": "Líquidas e Semivogal",
+        "descricao": "L claro, R vibrante simples (como em caro), J como i curto."
+      }
+    ],
+    "tonicidade": "Defina aqui qual sílaba recebe o destaque por padrão."
+  },
+  "gramatica": {
+    "classes": [
+      {
+        "badge": "Substantivo",
+        "titulo": "Nomes de seres e coisas",
+        "descricao": "Defina aqui o padrão de nomes, gênero (se houver) e plural."
+      },
+      {
+        "badge": "Adjetivo",
+        "titulo": "Qualidades e estados",
+        "descricao": "Palavras que descrevem substantivos (ex.: bone). Indique se vêm antes ou depois do nome."
+      },
+      {
+        "badge": "Verbo",
+        "titulo": "Ações e processos",
+        "descricao": "Indique a forma base e como marcar passado, presente e futuro."
+      },
+      {
+        "badge": "Pronome",
+        "titulo": "Pessoas e referência",
+        "descricao": "Eu, você/tu, ele/ela, nós, eles/elas e demonstrativos."
+      },
+      {
+        "badge": "Advérbio",
+        "titulo": "Modo, tempo e lugar",
+        "descricao": "Como modificar verbos, adjetivos ou frases inteiras."
+      },
+      {
+        "badge": "Expressão / Partículas",
+        "titulo": "Saudações e estrutura",
+        "descricao": "Saudações, preposições, conjunções, negação e marca de pergunta."
+      }
+    ],
+    "afixos": [
+      { "forma": "", "tipo": "prefixo", "significado": "Ex.: negação ou oposto" },
+      { "forma": "", "tipo": "sufixo", "significado": "Ex.: plural ou profissão" }
+    ],
+    "regras": [
+      {
+        "titulo": "Plural e Números",
+        "descricao": "Anote aqui se o plural usa sufixo, repetição ou apenas o número antes do nome."
+      },
+      {
+        "titulo": "Negação e Perguntas",
+        "descricao": "Defina uma palavra fixa para negar e como marcar perguntas."
+      },
+      {
+        "titulo": "Derivação (Prefixos/Sufixos)",
+        "descricao": "Registre aqui como transformar um verbo em nome ou um adjetivo em advérbio."
+      }
+    ]
+  }
+}

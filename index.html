@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslatori — Língua Auxiliar Internacional (IAL)</title>
+    <link rel="icon" type="image/png" href="assets/bandeira-eslatori.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-flex">
+            <img src="assets/bandeira-eslatori.png" alt="Bandeira do Eslatori" class="bandeira-header">
+            <div>
+                <h1>Eslatori</h1>
+                <p class="subtitulo">Língua Auxiliar Internacional (IAL) • Criada por Luis Felipe</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu">
+        <div class="container">
+            <a href="#sobre" class="ativo" data-aba="sobre">Sobre o Idioma</a>
+            <a href="#dicionario" data-aba="dicionario">Dicionário Online</a>
+            <a href="#gramatica" data-aba="gramatica">Gramática e Sons</a>
+            <a href="#pdf" data-aba="pdf">Documento PDF</a>
+        </div>
+    </nav>
+
+    <main class="container principal">
+
+        <!-- ABA: SOBRE -->
+        <section id="sobre" class="aba ativa">
+            <div class="caixa">
+                <h2>Bem-vindo ao portal oficial do Eslatori</h2>
+                <p>
+                    O <strong>Eslatori</strong> é uma língua planejada (<em>conlang</em> / <em>IAL</em>) desenvolvida com foco em simplicidade, regularidade e facilidade de aprendizado internacional.
+                </p>
+
+                <div class="bloco-bandeira">
+                    <img src="assets/bandeira-eslatori.png" alt="Bandeira oficial do Eslatori" class="bandeira-sobre">
+                    <div>
+                        <h3>Bandeira do Eslatori</h3>
+                        <p>Símbolo oficial do Eslatori, representando a união, a clareza e a comunicação internacional entre os povos.</p>
+                    </div>
+                </div>
+
+                <!-- Painel de Status próprio do Eslatori -->
+                <div class="painel-status">
+                    <div class="status-item">
+                        <span class="status-rotulo">Autor</span>
+                        <strong>Luis Felipe</strong>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-rotulo">Lançamento</span>
+                        <strong>2026</strong>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-rotulo">Categoria</span>
+                        <strong>IAL (Língua Auxiliar)</strong>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-rotulo">Ordem Padrão</span>
+                        <strong>SVO</strong>
+                    </div>
+                </div>
+
+                <div class="destaques">
+                    <div class="cartao">
+                        <h3>Pronúncia Regular</h3>
+                        <p>Cada letra tem um som único e consistente, sem exceções confusas.</p>
+                    </div>
+                    <div class="cartao">
+                        <h3>Vocabulário Intuitivo</h3>
+                        <p>Raízes selecionadas para serem fáceis de memorizar e combinar.</p>
+                    </div>
+                    <div class="cartao">
+                        <h3>Acesso Livre</h3>
+                        <p>Consulte o dicionário direto no site ou baixe a versão completa em PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: DICIONÁRIO -->
+        <section id="dicionario" class="aba">
+            <div class="caixa">
+                <h2>Dicionário Eslatori – Português</h2>
+                <p>Pesquise palavras em Eslatori, traduções em português ou filtre por classe gramatical.</p>
+
+                <div class="controles-busca">
+                    <input type="text" id="campoBusca" placeholder="Buscar palavra ou significado...">
+                    <select id="filtroClasse">
+                        <option value="todas">Todas as classes</option>
+                        <option value="Substantivo">Substantivos</option>
+                        <option value="Verbo">Verbos</option>
+                        <option value="Adjetivo">Adjetivos</option>
+                        <option value="Advérbio">Advérbios</option>
+                        <option value="Expressão">Expressões</option>
+                        <option value="Pronome">Pronomes</option>
+                        <option value="Preposição">Preposições</option>
+                        <option value="Conjunção">Conjunções</option>
+                        <option value="Número">Números</option>
+                    </select>
+                </div>
+
+                <p class="contador" id="contadorPalavras">Carregando palavras...</p>
+
+                <div class="tabela-responsiva">
+                    <table id="tabelaDicionario">
+                        <thead>
+                            <tr>
+                                <th>Eslatori</th>
+                                <th>Classe</th>
+                                <th>Tradução (PT-BR)</th>
+                                <th>Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabela">
+                            <!-- Preenchido via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: GRAMÁTICA E SONS -->
+        <section id="gramatica" class="aba">
+            <div class="caixa">
+                <h2>Gramática e Guia de Sons</h2>
+                <p>Aqui os sons e regras do Eslatori são apresentados de forma direta e fácil de ler.</p>
+
+                <h3>1. Vogais (5 sons puros)</h3>
+                <div class="grade-vogais" id="listaVogais">
+                    <div class="card-vogal"><strong>A</strong><span>Som aberto de "casa"</span></div>
+                    <div class="card-vogal"><strong>E</strong><span>Som claro de "mesa"</span></div>
+                    <div class="card-vogal"><strong>I</strong><span>Som de "vida"</span></div>
+                    <div class="card-vogal"><strong>O</strong><span>Som de "sol"</span></div>
+                    <div class="card-vogal"><strong>U</strong><span>Som de "lua"</span></div>
+                </div>
+
+                <h3>2. Consoantes em Destaque</h3>
+                <div class="grade-sons" id="listaSons">
+                    <div class="card-som">
+                        <div class="letra-badge">M, N</div>
+                        <strong>Nasais</strong>
+                        <p>Sons normais como em <em>mar</em> e <em>navio</em>.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">P, B, T, D, K, G</div>
+                        <strong>Firmes (Oclusivas)</strong>
+                        <p><em>K</em> sempre tem som de "c" em casa; <em>G</em> sempre como em gato.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">F, V, S, Z, H</div>
+                        <strong>Contínuas (Fricativas)</strong>
+                        <p><em>S</em> sempre com som de "ss"; <em>H</em> aspirado leve.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">L, R, J</div>
+                        <strong>Líquidas e Semivogal</strong>
+                        <p><em>L</em> claro, <em>R</em> vibrante simples (como em "caro"), <em>J</em> como em "i" curto.</p>
+                    </div>
+                </div>
+
+                <h3>3. Classes Gramaticais</h3>
+                <div class="grade-sons" id="listaClasses">
+                    <div class="card-som">
+                        <div class="letra-badge">Substantivo</div>
+                        <strong>Nomes de seres e coisas</strong>
+                        <p>Defina aqui o padrão de nomes, gênero (se houver) e plural.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">Adjetivo</div>
+                        <strong>Qualidades e estados</strong>
+                        <p>Palavras que descrevem substantivos (ex.: tamanho, cor, sentimento). Indique aqui se vêm antes ou depois do nome.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">Verbo</div>
+                        <strong>Ações e processos</strong>
+                        <p>Indique aqui a forma base (infinitivo) e como marcar passado, presente e futuro.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">Pronome</div>
+                        <strong>Pessoas e referência</strong>
+                        <p>Eu, você/tu, ele/ela, nós, eles/elas e demonstrativos.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">Advérbio</div>
+                        <strong>Modo, tempo e lugar</strong>
+                        <p>Como modificar verbos, adjetivos ou frases inteiras.</p>
+                    </div>
+                    <div class="card-som">
+                        <div class="letra-badge">Expressão / Partículas</div>
+                        <strong>Saudações e estrutura</strong>
+                        <p>Saudações, preposições, conjunções, negação e marca de pergunta.</p>
+                    </div>
+                </div>
+
+                <h3>4. Ordem das Frases e Formação</h3>
+                <p>A ordem padrão recomendada é <strong>Sujeito + Verbo + Objeto (SVO)</strong>.</p>
+                <div class="destaques">
+                    <div class="cartao">
+                        <h3>Plural e Números</h3>
+                        <p>Anote aqui se o plural usa sufixo, repetição ou apenas o número antes do nome.</p>
+                    </div>
+                    <div class="cartao">
+                        <h3>Negação e Perguntas</h3>
+                        <p>Defina uma palavra fixa para negar (ex.: antes do verbo) e como marcar perguntas.</p>
+                    </div>
+                    <div class="cartao">
+                        <h3>Derivação (Prefixos/Sufixos)</h3>
+                        <p>Registre aqui como transformar um verbo em nome ou um adjetivo em advérbio.</p>
+                    </div>
+                </div>
+
+                <h3>5. Prefixos e Sufixos (Afixos)</h3>
+                <div class="grade-sons" id="listaAfixos"></div>
+
+                <h3>6. Números Cardinais e Ordinais</h3>
+                <p id="regraOrdinal">Carregando regra dos ordinais...</p>
+                <h4>Cardinais</h4>
+                <div class="grade-sons" id="listaCardinais"></div>
+                <h4>Ordinais</h4>
+                <div class="grade-sons" id="listaOrdinais"></div>
+
+                <h3>7. Frases Prontas</h3>
+                <div class="destaques" id="listaFrasesProntas"></div>
+            </div>
+        </section>
+
+        <!-- ABA: PDF -->
+        <section id="pdf" class="aba">
+            <div class="caixa">
+                <h2>Dicionário e Gramática em PDF</h2>
+                <p>Baixe o documento oficial do Eslatori para consultar offline ou imprimir.</p>
+
+                <div class="area-pdf">
+                    <a href="eslatori-dicionario.pdf" download class="botao-pdf">
+                        ⬇ Baixar PDF do Dicionário
+                    </a>
+                    <a href="eslatori-dicionario.pdf" target="_blank" class="botao-secundario">
+                        📄 Abrir PDF em Nova Aba
+                    </a>
+                </div>
+
+                <div class="visualizador-pdf">
+                    <iframe src="eslatori-dicionario.pdf" title="Dicionário Eslatori em PDF">
+                        <p>Seu navegador não suporta visualização de PDF embutido. 
+                        <a href="eslatori-dicionario.pdf">Clique aqui para baixar o arquivo.</a></p>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>© 2026 Projeto Eslatori • Hospedado no GitHub</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
