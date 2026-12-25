@@ -39,6 +39,13 @@ eslatori/
 └── scripts/
     └── validar_corpus.py
 
+# Corpus Bilíngue — Eslatori
+
+Esta pasta concentra pares alinhados (ex.: `pt-BR` ↔ `esl`) em `.jsonl` e `.tsv`.
+
+* **Traduções e anotações em Eslatori:** autoria de Luis Felipe (CC BY 4.0, salvo indicação em contrário na linha do corpus).
+* **Textos-fonte de terceiros:** mantêm a licença ou o status de domínio público de origem (ex.: UDHR institucional ou fábulas em domínio público). Não misture obras protegidas sob `LICENSE` (MIT).
+
 ## Como rodar o portal localmente
 
 Como o `script.js` carrega `dados.json` via `fetch`, abra o projeto por um servidor HTTP local (em vez de abrir o `index.html` direto pelo sistema de arquivos):
